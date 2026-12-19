@@ -96,11 +96,15 @@
   .sec-head p{margin:0;color:var(--sub);font-size:15px}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;
-    backdrop-filter:blur(10px);transition:transform .2s,border-color .2s,background .2s}
-  .card:hover{transform:translateY(-5px);border-color:rgba(139,108,255,.5);background:var(--card-hi)}
+    backdrop-filter:blur(10px);transition:transform .2s,border-color .2s,background .2s,box-shadow .2s;
+    cursor:pointer;outline:none;position:relative}
+  .card:hover,.card:focus-visible{transform:translateY(-6px);border-color:rgba(139,108,255,.55);background:var(--card-hi);box-shadow:0 18px 42px rgba(80,60,180,.22)}
+  .card:focus-visible{box-shadow:0 0 0 2px var(--violet),0 18px 42px rgba(80,60,180,.22)}
   .card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:16px}
   .card h3{margin:0 0 8px;font-size:16.5px}
   .card p{margin:0;font-size:13.5px;color:var(--sub)}
+  .card .card-more{display:inline-flex;align-items:center;gap:5px;margin-top:15px;font-size:12.5px;font-weight:700;color:var(--violet);opacity:.8;transition:opacity .2s,transform .2s}
+  .card:hover .card-more{opacity:1;transform:translateX(3px)}
   .c-blue .ic{color:var(--blue);background:rgba(77,124,255,.14)}
   .c-green .ic{color:var(--green);background:rgba(47,217,160,.14)}
   .c-amber .ic{color:var(--amber);background:rgba(255,194,92,.14)}
@@ -134,6 +138,36 @@
   details summary::after{content:"＋";color:var(--violet);font-weight:700}
   details[open] summary::after{content:"－"}
   .legal{color:var(--sub);font-size:13.5px;padding-bottom:22px;border-top:1px solid var(--line);padding-top:18px;white-space:pre-line}
+
+  /* 功能详情弹窗 */
+  .modal-mask{position:fixed;inset:0;z-index:100;background:rgba(4,6,16,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    display:flex;align-items:center;justify-content:center;padding:22px;opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+  .modal-mask.show{opacity:1;visibility:visible}
+  .modal{width:min(620px,100%);max-height:min(84vh,760px);overflow:auto;position:relative;
+    background:linear-gradient(160deg,rgba(28,34,66,.97),rgba(12,16,36,.98));border:1px solid rgba(139,108,255,.32);
+    border-radius:26px;padding:34px 32px 30px;box-shadow:0 40px 100px rgba(0,0,0,.6),0 0 60px rgba(124,92,255,.14);
+    transform:translateY(18px) scale(.97);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  .modal-mask.show .modal{transform:none}
+  .modal::-webkit-scrollbar{width:8px}
+  .modal::-webkit-scrollbar-thumb{background:rgba(139,108,255,.4);border-radius:99px}
+  body.modal-open{overflow:hidden}
+  .modal .m-close{position:absolute;top:16px;right:16px;width:36px;height:36px;border-radius:12px;border:1px solid var(--line);
+    background:var(--card);color:var(--sub);font-size:20px;line-height:1;display:grid;place-items:center;cursor:pointer;transition:.2s}
+  .modal .m-close:hover{background:var(--card-hi);color:#fff;transform:rotate(90deg)}
+  .modal .m-head{display:flex;align-items:center;gap:16px;padding-right:44px}
+  .modal .m-ic{width:56px;height:56px;flex:0 0 56px;border-radius:16px;display:grid;place-items:center;font-weight:800;font-size:22px}
+  .modal .m-title{font-size:23px;font-weight:800;letter-spacing:-.4px;margin:0}
+  .modal .m-sub{font-size:13px;color:var(--muted);margin:2px 0 0}
+  .modal .m-lead{font-size:15px;color:#dfe6ff;margin:20px 0 14px;line-height:1.8;font-weight:600}
+  .modal .m-desc{font-size:14px;color:var(--sub);line-height:1.9;margin:0 0 22px}
+  .modal .m-h{font-size:12px;font-weight:800;color:var(--violet);letter-spacing:1.5px;margin:0 0 13px;text-transform:uppercase}
+  .modal .m-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .modal .m-list li{position:relative;padding-left:27px;font-size:14px;color:var(--sub);line-height:1.75}
+  .modal .m-list li::before{content:"";position:absolute;left:4px;top:10px;width:8px;height:8px;border-radius:50%;
+    background:var(--grad);box-shadow:0 0 0 4px rgba(139,108,255,.14)}
+  .modal .m-list li b{color:var(--ink)}
+  .modal .m-foot{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .modal .m-foot span{font-size:12.5px;color:var(--muted)}
 
   footer{padding:46px 0 54px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   footer b{color:var(--ink)}
@@ -218,14 +252,14 @@
         <p>从制定计划到走上考场，进度、错题、复习节奏与数据复盘都在本机完成。</p>
       </div>
       <div class="grid">
-        <div class="card c-blue"><div class="ic">树</div><h3>知识树与计划</h3><p>多级知识节点、权重、跳过项剔除分母，内置国考省考、特岗教师、教师资格、事业单位模板。</p></div>
-        <div class="card c-green"><div class="ic">时</div><h3>打卡计时</h3><p>计时器 / 滑块 / 题量多种打卡方式，自动汇总学习时长、连续打卡与项目进度快照。</p></div>
-        <div class="card c-violet"><div class="ic">题</div><h3>刷题与模考</h3><p>按单元记录刷题正确率、模考套数与分数，进度可超额完成，薄弱科目一眼可见。</p></div>
-        <div class="card c-amber"><div class="ic">错</div><h3>错题本 · 拍照录入</h3><p>支持拍照、相册选图或纯文字记录错题，图文混排保存，重做原题时原图原题一起呈现。</p></div>
-        <div class="card c-cyan"><div class="ic">复</div><h3>艾宾浩斯复习</h3><p>答错缩短间隔、连续答对升级「基本掌握 / 已吃透」，到期自动提醒今日复习队列。</p></div>
-        <div class="card c-green"><div class="ic">图</div><h3>进度看板</h3><p>知识、刷题、模考、综合四维进度环，科目进度、今日数据、待办推荐与薄弱错题。</p></div>
-        <div class="card c-pink"><div class="ic">AI</div><h3>AI 变式题与诊断</h3><p>可选配置 OpenAI 兼容接口，一键生成变式题、分析错因；结果可人工标记无效，不强制开启。</p></div>
-        <div class="card c-violet"><div class="ic">更</div><h3>在线更新与备份</h3><p>内置更新通道，新版本一键下载校验并安装；完整 JSON 备份随时导出、合并或覆盖导入。</p></div>
+        <div class="card c-blue" data-idx="0" role="button" tabindex="0" aria-label="查看知识树与计划详情"><div class="ic">树</div><h3>知识树与计划</h3><p>多级知识节点、权重、跳过项剔除分母，内置国考省考、特岗教师、教师资格、事业单位模板。</p><span class="card-more">了解详情 →</span></div>
+        <div class="card c-green" data-idx="1" role="button" tabindex="0" aria-label="查看打卡计时详情"><div class="ic">时</div><h3>打卡计时</h3><p>计时器 / 滑块 / 题量多种打卡方式，自动汇总学习时长、连续打卡与项目进度快照。</p><span class="card-more">了解详情 →</span></div>
+        <div class="card c-violet" data-idx="2" role="button" tabindex="0" aria-label="查看刷题与模考详情"><div class="ic">题</div><h3>刷题与模考</h3><p>按单元记录刷题正确率、模考套数与分数，进度可超额完成，薄弱科目一眼可见。</p><span class="card-more">了解详情 →</span></div>
+        <div class="card c-amber" data-idx="3" role="button" tabindex="0" aria-label="查看错题本详情"><div class="ic">错</div><h3>错题本 · 拍照录入</h3><p>支持拍照、相册选图或纯文字记录错题，图文混排保存，重做原题时原图原题一起呈现。</p><span class="card-more">了解详情 →</span></div>
+        <div class="card c-cyan" data-idx="4" role="button" tabindex="0" aria-label="查看艾宾浩斯复习详情"><div class="ic">复</div><h3>艾宾浩斯复习</h3><p>答错缩短间隔、连续答对升级「基本掌握 / 已吃透」，到期自动提醒今日复习队列。</p><span class="card-more">了解详情 →</span></div>
+        <div class="card c-green" data-idx="5" role="button" tabindex="0" aria-label="查看进度看板详情"><div class="ic">图</div><h3>进度看板</h3><p>知识、刷题、模考、综合四维进度环，科目进度、今日数据、待办推荐与薄弱错题。</p><span class="card-more">了解详情 →</span></div>
+        <div class="card c-pink" data-idx="6" role="button" tabindex="0" aria-label="查看AI变式题详情"><div class="ic">AI</div><h3>AI 变式题与诊断</h3><p>可选配置 OpenAI 兼容接口，一键生成变式题、分析错因；结果可人工标记无效，不强制开启。</p><span class="card-more">了解详情 →</span></div>
+        <div class="card c-violet" data-idx="7" role="button" tabindex="0" aria-label="查看在线更新与备份详情"><div class="ic">更</div><h3>在线更新与备份</h3><p>内置更新通道，新版本一键下载校验并安装；完整 JSON 备份随时导出、合并或覆盖导入。</p><span class="card-more">了解详情 →</span></div>
       </div>
     </section>
 
@@ -334,5 +368,174 @@
     离线可用 · 数据仅保存在本机 · 请认准官方渠道下载
   </footer>
 </div>
+
+<!-- 功能详情弹窗 -->
+<div class="modal-mask" id="featModal" aria-hidden="true">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="m-close" id="mClose" aria-label="关闭详情">×</button>
+    <div class="m-head">
+      <div class="m-ic" id="mIc"></div>
+      <div>
+        <h3 class="m-title" id="mTitle"></h3>
+        <p class="m-sub" id="mSub"></p>
+      </div>
+    </div>
+    <p class="m-lead" id="mLead"></p>
+    <p class="m-desc" id="mDesc"></p>
+    <p class="m-h">核心亮点</p>
+    <ul class="m-list" id="mList"></ul>
+    <div class="m-foot">
+      <span>备考进度 · 全场景备考进度管理器</span>
+      <a class="btn ghost" style="padding:10px 18px;font-size:13.5px" href="#update" id="mDownload">下载 App →</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var DATA = [
+    {
+      icon:'树', title:'知识树与计划', sub:'从考试大纲到每日任务的结构化拆分',
+      color:'#4d7cff', bg:'rgba(77,124,255,.14)',
+      lead:'把厚厚的考试大纲，拆成一棵可量化、能自动算进度的知识树。',
+      desc:'支持「项目 → 科目 → 单元 → 知识点」多层级拆分，可为每个节点设置权重、目标题量与完成状态。标记「跳过」的内容会自动从分母中剔除，进度统计不再被不考的章节稀释。内置国考、省考、特岗教师、教师资格、事业单位等多套模板，新手 30 秒就能建好一份计划。',
+      points:[
+        '<b>多级节点：</b>项目、科目、单元、知识点按需拆分，层级不限',
+        '<b>权重与配额：</b>重点章节占比更高，进度按权重计算，避免「简单题刷得多就达标」的错觉',
+        '<b>跳过项剔除：</b>标记跳过的节点不计入分母，进度更真实',
+        '<b>模板库：</b>内置多类考试模板，一键套用即可开始',
+        '<b>里程碑：</b>为关键节点设定目标日期，倒计时时刻提醒'
+      ]
+    },
+    {
+      icon:'时', title:'打卡计时', sub:'三种方式，适配不同学习习惯',
+      color:'#2fd9a0', bg:'rgba(47,217,160,.14)',
+      lead:'计时器、滑块估时、题量换算，总有一种适合你的记录方式。',
+      desc:'专注学习时用计时器，碎片时间用滑块快速估时，刷题后按题量换算——三种打卡方式覆盖不同场景。每次打卡自动累计到今日时长、项目进度与连续打卡天数，并生成每日进度快照，方便长期复盘「时间到底花在哪儿了」。',
+      points:[
+        '<b>计时器：</b>正计时 / 倒计时，专注结束一键记入',
+        '<b>滑块估时：</b>拖动滑块即可登记时长，适合碎片化学习',
+        '<b>题量换算：</b>按题目数量自动折算学习量',
+        '<b>连续打卡：</b>统计连续天数，中断会提示，帮你保持节奏',
+        '<b>进度快照：</b>每日自动留存，长期趋势可回溯'
+      ]
+    },
+    {
+      icon:'题', title:'刷题与模考', sub:'正确率、套数、分数，一次录入全程追踪',
+      color:'#8b6cff', bg:'rgba(139,108,255,.16)',
+      lead:'每一次刷题和模考都留下痕迹，正确率与分数趋势一目了然。',
+      desc:'按单元记录刷题数量、正确率与错题数，支持多次模考登记套数与分数。进度允许超额完成——目标 100 题刷到 130 题照样计入，不封顶。系统按正确率自动排序，薄弱科目一眼识别，帮你把有限的时间投到最需要的地方。',
+      points:[
+        '<b>分单元记录：</b>刷题量、正确率、错题数逐项登记',
+        '<b>模考档案：</b>每套模考的分数、用时、备注都可留存',
+        '<b>超额完成：</b>超额刷题照常计入，进度不封顶',
+        '<b>薄弱识别：</b>按正确率排序，清楚看到短板科目',
+        '<b>趋势对比：</b>历次数据横向比较，进步看得见'
+      ]
+    },
+    {
+      icon:'错', title:'错题本 · 拍照录入', sub:'拍照、相册、纯文字，图文混排永久留存',
+      color:'#ffc25c', bg:'rgba(255,194,92,.14)',
+      lead:'遇到错题随手一拍，原图原题一起存，重做时不用再翻书找题。',
+      desc:'支持直接拍照、从相册选图或只输入文字快速记录。图片与文字混排保存，重做时原图原题一并呈现，还原真实做题场景。可按科目、知识点归类，配合复习队列形成「录入 → 重做 → 掌握」的完整闭环。',
+      points:[
+        '<b>拍照录入：</b>对准题目即拍即存，支持多图',
+        '<b>相册选图：</b>从相册挑历史照片，灵活补充',
+        '<b>纯文字：</b>无图也能快速记，适合公式、概念类错题',
+        '<b>图文混排：</b>原图原题一起呈现，重做体验完整',
+        '<b>分类归档：</b>按科目 / 知识点整理，检索更快'
+      ]
+    },
+    {
+      icon:'复', title:'艾宾浩斯复习', sub:'按遗忘曲线科学排期，到点自动提醒',
+      color:'#38d6ff', bg:'rgba(56,214,255,.14)',
+      lead:'不用自己记该哪天复习——系统按遗忘曲线替你排好每日队列。',
+      desc:'基于艾宾浩斯遗忘曲线为每道错题安排复习间隔。答对后逐步拉长间隔并升级为「基本掌握」「已吃透」；答错则缩短间隔、重新排入队列。每天打开 App 就能看到「今日复习」清单，到期题目自动提醒，复习节奏完全不用操心。',
+      points:[
+        '<b>遗忘曲线：</b>按 1 / 2 / 4 / 7 / 15 天等间隔科学排期',
+        '<b>掌握分级：</b>基本掌握、已吃透，状态一目了然',
+        '<b>答错回炉：</b>答错立即缩短间隔，重点攻克',
+        '<b>今日队列：</b>到期题目自动汇总，打开即复习',
+        '<b>到点提醒：</b>复习任务到期主动提示，不遗漏'
+      ]
+    },
+    {
+      icon:'图', title:'进度看板', sub:'四维进度环，一屏掌握全局',
+      color:'#2fd9a0', bg:'rgba(47,217,160,.14)',
+      lead:'打开 App 就知道「今天该学什么、哪里还差」。',
+      desc:'概览页用四个进度环分别呈现知识掌握、刷题完成、模考进度与综合进度，配合科目进度条、今日数据、待办推荐与薄弱错题入口。所有关键指标集中在一屏，不用到处翻找，备考状态尽在掌握。',
+      points:[
+        '<b>四维进度环：</b>知识 / 刷题 / 模考 / 综合，量化呈现',
+        '<b>科目进度：</b>分科目条形对比，强弱清楚',
+        '<b>今日数据：</b>打卡次数、学习时长、连续天数一屏可见',
+        '<b>待办推荐：</b>根据当前进度自动建议下一步任务',
+        '<b>薄弱入口：</b>一键直达薄弱错题，快速补漏'
+      ]
+    },
+    {
+      icon:'AI', title:'AI 变式题与诊断', sub:'可选配置，一键生成变式题、诊断错因',
+      color:'#ff7bb8', bg:'rgba(255,123,184,.14)',
+      lead:'围绕错题举一反三，让 AI 帮你分析到底错在哪。',
+      desc:'在设置中填入兼容 OpenAI 协议的接口地址与密钥后，可针对错题一键生成同考点的变式题，或让 AI 分析错误原因、给出解题思路。生成结果支持人工标记「无效」，质量可控。不配置接口时所有 AI 功能自动隐藏，纯离线使用完全不受影响。',
+      points:[
+        '<b>接口自定义：</b>兼容 OpenAI 协议，可接任意模型服务',
+        '<b>变式题生成：</b>围绕原题考点举一反三',
+        '<b>错因诊断：</b>分析错误思路，给出改进建议',
+        '<b>人工校验：</b>生成结果可标记无效，质量可控',
+        '<b>完全可选：</b>不配置则隐藏，离线功能不受影响'
+      ]
+    },
+    {
+      icon:'更', title:'在线更新与备份', sub:'安全校验一键升级，JSON 备份随时迁移',
+      color:'#8b6cff', bg:'rgba(139,108,255,.16)',
+      lead:'新版本一键升级，数据完整备份，换机重装都不怕。',
+      desc:'App 内置官方更新源，启动自动检查（每 12 小时最多一次），也可手动检查；下载后校验 SHA-256、包名与签名，确认安全再调起安装，且仅已授权或体验期内用户可更新。数据方面可随时导出完整 JSON 备份，支持合并或覆盖导入，换机、重装轻松迁移（题目图片存本机，不随备份迁移）。',
+      points:[
+        '<b>自动检查：</b>启动后台检查，每 12 小时最多一次',
+        '<b>安全校验：</b>SHA-256 + 包名 + 签名三重校验后才安装',
+        '<b>授权检测：</b>仅已授权或体验期内用户可更新',
+        '<b>JSON 备份：</b>完整数据一键导出，可合并 / 覆盖导入',
+        '<b>换机无忧：</b>数据迁移方便，题目图片除外'
+      ]
+    }
+  ];
+  var mask = document.getElementById('featModal');
+  var lastFocus = null;
+  function open(idx){
+    var d = DATA[idx];
+    if(!d) return;
+    lastFocus = document.activeElement;
+    document.getElementById('mIc').textContent = d.icon;
+    document.getElementById('mIc').style.color = d.color;
+    document.getElementById('mIc').style.background = d.bg;
+    document.getElementById('mTitle').textContent = d.title;
+    document.getElementById('mSub').textContent = d.sub;
+    document.getElementById('mLead').textContent = d.lead;
+    document.getElementById('mDesc').textContent = d.desc;
+    document.getElementById('mList').innerHTML = d.points.map(function(p){return '<li>'+p+'</li>';}).join('');
+    mask.classList.add('show');
+    mask.setAttribute('aria-hidden','false');
+    document.body.classList.add('modal-open');
+    var m = mask.querySelector('.modal');
+    m.scrollTop = 0;
+    document.getElementById('mClose').focus();
+  }
+  function close(){
+    mask.classList.remove('show');
+    mask.setAttribute('aria-hidden','true');
+    document.body.classList.remove('modal-open');
+    if(lastFocus) lastFocus.focus();
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.card[data-idx]'), function(card){
+    card.addEventListener('click', function(){ open(parseInt(card.getAttribute('data-idx'),10)); });
+    card.addEventListener('keydown', function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(parseInt(card.getAttribute('data-idx'),10)); }
+    });
+  });
+  document.getElementById('mClose').addEventListener('click', close);
+  document.getElementById('mDownload').addEventListener('click', close);
+  mask.addEventListener('click', function(e){ if(e.target===mask) close(); });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape' && mask.classList.contains('show')) close(); });
+})();
+</script>
 </body>
 </html>
