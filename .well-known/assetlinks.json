@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.study.progress",
+      "sha256_cert_fingerprints": [
+        "AF:E9:66:90:35:42:C0:DE:49:E3:B2:9E:5C:F7:BC:5A:37:3A:F8:3B:27:1A:8B:BA:CD:18:F5:CC:93:69:D8:CD"
+      ]
+    }
+  }
+]

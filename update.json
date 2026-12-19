@@ -1,0 +1,8 @@
+{
+  "versionCode": 7,
+  "versionName": "1.2.4",
+  "apkUrl": "https://Zhangguoyy.github.io/beikao-download/app.apk",
+  "sha256": "0c00e50559f639609b80e15d9b8ae781d175d95fcfa9ef7c993666393c453c2b",
+  "notes": "v1.2.4 更新：\n1. 内置更新源与在线授权名单切换为 GitHub Pages 地址，不再显示第三方域名\n2. 激活链接、激活落地页与作者签发工具同步切换\n3. 保持在线更新、授权检测、25 天体验、设备码激活、在线名单吊销、签名校验与 R8 混淆机制",
+  "paidRequired": false
+}
