@@ -7,118 +7,152 @@
 <meta name="description" content="备考进度：知识树、打卡、刷题模考、错题本拍照录入、复习曲线、里程碑与在线更新，离线本地存储。">
 <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
 <style>
-  :root {
-    --bg: #f3f5fa; --card: #ffffff; --ink: #151a2d; --sub: #667085; --line: #e4e8f1;
-    --primary: #3f5bf6; --primary-soft: #e6ebff; --green: #12a36a; --green-soft: #dcf5e9;
-    --amber: #d98e04; --amber-soft: #fdf3dc; --purple: #7c5ce6; --purple-soft: #eee9fd;
-    --shadow: 0 18px 50px rgba(31, 45, 92, .10);
+  :root{
+    --bg:#070b18; --card:rgba(255,255,255,.045); --card-hi:rgba(255,255,255,.075);
+    --ink:#f4f6ff; --sub:#aab3d4; --muted:#7d89b3; --line:rgba(255,255,255,.10);
+    --violet:#8b6cff; --blue:#4d7cff; --cyan:#38d6ff; --green:#2fd9a0; --amber:#ffc25c; --pink:#ff7bb8;
+    --grad:linear-gradient(120deg,#6f8bff 0%,#8b6cff 48%,#b06cff 100%);
+    --shadow:0 26px 70px rgba(0,0,0,.5); --r:22px;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0; color: var(--ink); background:
-      radial-gradient(900px 500px at 85% -10%, #dfe6ff 0%, rgba(223,230,255,0) 60%),
-      radial-gradient(700px 420px at -10% 10%, #e8f1ff 0%, rgba(232,241,255,0) 55%), var(--bg);
-    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
-    line-height: 1.65; -webkit-font-smoothing: antialiased;
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);background:var(--bg);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;
+    line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;
   }
-  a { color: inherit; text-decoration: none; }
-  .wrap { width: min(1080px, 92vw); margin: 0 auto; }
-  header.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
-  .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 19px; letter-spacing: .5px; }
-  .logo { width: 40px; height: 40px; border-radius: 13px; background: linear-gradient(140deg, #5b76ff, #3f5bf6 55%, #2d44d8); display: grid; place-items: center; color: #fff; font-size: 19px; font-weight: 800; box-shadow: 0 8px 20px rgba(63, 91, 246, .32); }
-  .top nav { display: flex; gap: 26px; font-size: 14px; color: var(--sub); }
-  .top nav a:hover { color: var(--primary); }
-  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 44px; align-items: center; padding: 38px 0 34px; }
-  .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 7px 14px; border-radius: 999px; }
-  .pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(18,163,106,.15); }
-  h1 { font-size: clamp(34px, 4.6vw, 52px); line-height: 1.16; margin: 20px 0 16px; letter-spacing: -.5px; }
-  h1 span { color: var(--primary); }
-  .lead { font-size: 17px; color: var(--sub); margin: 0 0 28px; max-width: 34em; }
-  .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; font-size: 16px; padding: 15px 28px; border-radius: 16px; transition: transform .15s ease, box-shadow .15s ease, background .15s; }
-  .btn.primary { color: #fff; background: linear-gradient(135deg, #5069ff, #3f5bf6); box-shadow: 0 14px 28px rgba(63, 91, 246, .32); }
-  .btn.primary:hover { transform: translateY(-2px); box-shadow: 0 18px 32px rgba(63, 91, 246, .38); }
-  .btn.ghost { color: var(--primary); background: var(--primary-soft); }
-  .btn.ghost:hover { background: #dbe3ff; }
-  .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--sub); }
-  .meta b { color: var(--ink); font-weight: 600; }
-  .phone { position: relative; justify-self: center; width: min(310px, 74vw); border-radius: 42px; padding: 12px; background: #10131c; box-shadow: 0 34px 70px rgba(20, 30, 70, .28); }
-  .screen { border-radius: 32px; background: linear-gradient(180deg, #f6f8fd, #eef1fa); padding: 22px 16px 16px; overflow: hidden; }
-  .s-top { display: flex; justify-content: space-between; align-items: center; }
-  .s-title { font-weight: 800; font-size: 18px; }
-  .s-badge { font-size: 11px; font-weight: 700; color: var(--primary); background: var(--primary-soft); padding: 4px 9px; border-radius: 8px; }
-  .s-card { background: #fff; border-radius: 20px; padding: 16px; margin-top: 12px; box-shadow: 0 8px 20px rgba(31,45,92,.06); }
-  .ring-row { display: flex; align-items: center; gap: 14px; }
-  .ring { width: 92px; height: 92px; flex: 0 0 92px; border-radius: 50%; background: conic-gradient(var(--primary) 0 72%, #e9edf8 72% 100%); display: grid; place-items: center; }
-  .ring::before { content: ""; position: absolute; }
-  .ring-in { width: 74px; height: 74px; border-radius: 50%; background: #fff; display: grid; place-items: center; font-weight: 800; font-size: 18px; color: var(--ink); }
-  .bars { flex: 1; display: grid; gap: 11px; }
-  .bar-item { font-size: 12px; color: var(--sub); }
-  .bar-item b { float: right; color: var(--ink); font-weight: 700; }
-  .bar { height: 8px; border-radius: 99px; background: #edf0f7; margin-top: 5px; overflow: hidden; }
-  .bar > i { display: block; height: 100%; border-radius: 99px; }
-  .s-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 12px; }
-  .stat { background: #f3f5fb; border-radius: 12px; text-align: center; padding: 9px 2px; }
-  .stat b { display: block; font-size: 15px; line-height: 1.3; }
-  .stat span { font-size: 10px; color: var(--sub); }
-  .s-dock { margin-top: 14px; background: #fff; border-radius: 22px; padding: 7px; display: flex; justify-content: space-between; box-shadow: 0 10px 22px rgba(31,45,92,.10); font-size: 12px; color: var(--sub); }
-  .s-dock span { flex: 1; text-align: center; padding: 9px 2px; border-radius: 14px; font-weight: 600; }
-  .s-dock .on { color: var(--primary); background: var(--primary-soft); font-weight: 800; }
-  .float-tag { position: absolute; right: -16px; top: 78px; background: #fff; border-radius: 16px; padding: 10px 14px; box-shadow: var(--shadow); font-size: 12.5px; font-weight: 700; display: flex; align-items: center; gap: 9px; }
-  .float-tag i { width: 26px; height: 26px; border-radius: 9px; background: var(--green-soft); color: var(--green); display: grid; place-items: center; font-style: normal; }
-  section { padding: 34px 0; }
-  .sec-head { text-align: center; max-width: 640px; margin: 0 auto 26px; }
-  .sec-head h2 { font-size: clamp(24px, 3vw, 32px); margin: 0 0 10px; letter-spacing: -.3px; }
-  .sec-head p { margin: 0; color: var(--sub); font-size: 15px; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .card { background: var(--card); border-radius: 22px; padding: 22px 20px; box-shadow: 0 10px 30px rgba(31,45,92,.055); border: 1px solid rgba(228,232,241,.7); }
-  .card .ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 18px; margin-bottom: 14px; }
-  .card h3 { margin: 0 0 6px; font-size: 16.5px; }
-  .card p { margin: 0; font-size: 13.5px; color: var(--sub); }
-  .c-blue .ic { color: var(--primary); background: var(--primary-soft); }
-  .c-green .ic { color: var(--green); background: var(--green-soft); }
-  .c-amber .ic { color: var(--amber); background: var(--amber-soft); }
-  .c-purple .ic { color: var(--purple); background: var(--purple-soft); }
-  .newbox { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; }
-  .panel { background: #fff; border-radius: 26px; padding: 28px; box-shadow: 0 14px 36px rgba(31,45,92,.07); border: 1px solid rgba(228,232,241,.7); }
-  .panel h3 { font-size: 20px; margin: 0 0 6px; }
-  .panel .muted { color: var(--sub); font-size: 14px; margin: 0 0 16px; }
-  .changelog { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
-  .changelog li { display: flex; gap: 11px; font-size: 14.5px; }
-  .changelog li b { color: var(--ink); }
-  .dot { flex: 0 0 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-top: 8px; box-shadow: 0 0 0 4px var(--primary-soft); }
-  .steps { counter-reset: s; list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
-  .steps li { position: relative; padding-left: 42px; font-size: 14.5px; color: var(--sub); }
-  .steps li b { display: block; color: var(--ink); font-size: 15px; }
-  .steps li::before { counter-increment: s; content: counter(s); position: absolute; left: 0; top: 1px; width: 28px; height: 28px; border-radius: 10px; background: var(--primary-soft); color: var(--primary); font-weight: 800; display: grid; place-items: center; font-size: 13px; }
-  .contactbox { display: grid; grid-template-columns: 1.05fr .95fr; gap: 20px; align-items: stretch; }
-  .qr-card { text-align: center; }
-  .qr-card img { width: 190px; max-width: 70%; border-radius: 18px; background: #fff; padding: 8px; box-shadow: 0 10px 26px rgba(31,45,92,.12); border: 1px solid var(--line); }
-  .qr-card p { margin: 14px 0 0; color: var(--sub); font-size: 13.5px; }
-  .qr-card b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px; }
-  details { background: #fff; border-radius: 20px; padding: 0 22px; border: 1px solid var(--line); box-shadow: 0 10px 30px rgba(31,45,92,.05); }
-  details summary { cursor: pointer; padding: 18px 0; font-weight: 700; font-size: 15.5px; list-style: none; display: flex; justify-content: space-between; align-items: center; }
-  details summary::-webkit-details-marker { display: none; }
-  details summary::after { content: "＋"; color: var(--primary); font-weight: 700; }
-  details[open] summary::after { content: "－"; }
-  .legal { color: var(--sub); font-size: 13.5px; padding-bottom: 20px; border-top: 1px solid var(--line); padding-top: 16px; white-space: pre-line; }
-  footer { padding: 34px 0 46px; text-align: center; color: var(--sub); font-size: 13px; }
-  footer b { color: var(--ink); }
-  @media (max-width: 900px) {
-    .hero, .newbox, .contactbox { grid-template-columns: 1fr; }
-    .phone { margin-top: 12px; }
-    .grid { grid-template-columns: repeat(2, 1fr); }
-    .top nav { display: none; }
+  .bgfx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(1100px 660px at 80% -10%,rgba(124,92,255,.22),transparent 60%),
+      radial-gradient(900px 560px at -10% 8%,rgba(56,120,255,.18),transparent 58%),
+      radial-gradient(760px 520px at 55% 108%,rgba(56,214,255,.10),transparent 62%),
+      linear-gradient(180deg,#070b18,#0a0f24 55%,#070b18);
   }
-  @media (max-width: 520px) {
-    .grid { grid-template-columns: 1fr; }
-    .hero { padding-top: 16px; gap: 22px; }
-    .float-tag { right: -6px; }
+  .bgfx::after{content:"";position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px;mask-image:linear-gradient(180deg,#000,transparent 78%);-webkit-mask-image:linear-gradient(180deg,#000,transparent 78%);}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1140px,92vw);margin:0 auto}
+  header.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;position:sticky;top:0;z-index:20;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,11,24,.55);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px;letter-spacing:.5px}
+  .logo{width:42px;height:42px;border-radius:13px;background:var(--grad);display:grid;place-items:center;color:#fff;font-size:19px;font-weight:800;
+    box-shadow:0 10px 26px rgba(124,108,255,.45)}
+  .top nav{display:flex;gap:28px;font-size:14px;color:var(--sub)}
+  .top nav a:hover{color:#fff}
+  .nav-cta{padding:9px 18px;border:1px solid var(--line);border-radius:12px;font-size:13.5px;font-weight:700;color:#fff;background:var(--card)}
+  .nav-cta:hover{background:var(--card-hi)}
+
+  .hero{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;padding:60px 0 46px}
+  .pill{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:600;color:#dfe6ff;
+    background:var(--card);border:1px solid var(--line);padding:8px 16px;border-radius:999px;backdrop-filter:blur(8px)}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(47,217,160,.16),0 0 14px var(--green)}
+  h1{font-size:clamp(38px,5.2vw,62px);line-height:1.14;margin:22px 0 18px;letter-spacing:-1.6px;font-weight:800}
+  h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:17px;color:var(--sub);margin:0 0 30px;max-width:36em}
+  .cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:700;font-size:16px;
+    padding:16px 30px;border-radius:16px;transition:transform .18s ease,box-shadow .18s ease,background .18s;cursor:pointer}
+  .btn.primary{color:#fff;background:var(--grad);box-shadow:0 16px 38px rgba(124,108,255,.4)}
+  .btn.primary:hover{transform:translateY(-3px);box-shadow:0 22px 48px rgba(124,108,255,.55)}
+  .btn.ghost{color:#fff;background:var(--card);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--card-hi);transform:translateY(-2px)}
+  .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:13px;color:var(--muted)}
+  .meta b{color:var(--ink);font-weight:600}
+
+  .phone{position:relative;justify-self:center;width:min(312px,76vw);border-radius:44px;padding:11px;
+    background:linear-gradient(150deg,#2a2f4a,#12162a 45%,#242a44);box-shadow:var(--shadow),0 0 0 1px rgba(255,255,255,.08)}
+  .phone::before{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);width:96px;height:22px;border-radius:999px;background:#05070f;z-index:2}
+  .screen{border-radius:34px;background:linear-gradient(180deg,#111832,#0c1226);padding:44px 15px 16px;overflow:hidden;border:1px solid rgba(255,255,255,.05)}
+  .s-top{display:flex;justify-content:space-between;align-items:center}
+  .s-title{font-weight:800;font-size:18px}
+  .s-badge{font-size:11px;font-weight:700;color:var(--green);background:rgba(47,217,160,.14);padding:4px 10px;border-radius:8px}
+  .s-card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.06);border-radius:20px;padding:16px;margin-top:12px}
+  .ring-row{display:flex;align-items:center;gap:14px}
+  .ring{width:92px;height:92px;flex:0 0 92px;border-radius:50%;background:conic-gradient(#6f8bff 0 72%,rgba(255,255,255,.09) 72% 100%);
+    display:grid;place-items:center;position:relative}
+  .ring-in{width:74px;height:74px;border-radius:50%;background:#0e1430;display:grid;place-items:center;font-weight:800;font-size:18px}
+  .bars{flex:1;display:grid;gap:11px}
+  .bar-item{font-size:12px;color:var(--sub)}
+  .bar-item b{float:right;color:var(--ink);font-weight:700}
+  .bar{height:8px;border-radius:99px;background:rgba(255,255,255,.09);margin-top:5px;overflow:hidden}
+  .bar>i{display:block;height:100%;border-radius:99px}
+  .s-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}
+  .stat{background:rgba(255,255,255,.05);border-radius:12px;text-align:center;padding:9px 2px}
+  .stat b{display:block;font-size:15px;line-height:1.3}
+  .stat span{font-size:10px;color:var(--muted)}
+  .s-dock{margin-top:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.05);border-radius:22px;padding:7px;
+    display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+  .s-dock span{flex:1;text-align:center;padding:9px 2px;border-radius:14px;font-weight:600}
+  .s-dock .on{color:#fff;background:var(--grad);font-weight:800}
+  .float-tag{position:absolute;right:-18px;top:74px;background:rgba(20,26,54,.92);border:1px solid var(--line);border-radius:16px;
+    padding:11px 15px;box-shadow:var(--shadow);font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:9px;backdrop-filter:blur(10px)}
+  .float-tag i{width:26px;height:26px;border-radius:9px;background:rgba(47,217,160,.16);color:var(--green);display:grid;place-items:center;font-style:normal}
+
+  section{padding:52px 0}
+  .sec-head{text-align:center;max-width:660px;margin:0 auto 34px}
+  .eyebrow{display:inline-block;font-size:12px;font-weight:700;letter-spacing:2px;color:var(--violet);text-transform:uppercase;margin-bottom:12px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 12px;letter-spacing:-.8px}
+  .sec-head p{margin:0;color:var(--sub);font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px 20px;
+    backdrop-filter:blur(10px);transition:transform .2s,border-color .2s,background .2s}
+  .card:hover{transform:translateY(-5px);border-color:rgba(139,108,255,.5);background:var(--card-hi)}
+  .card .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:16px}
+  .card h3{margin:0 0 8px;font-size:16.5px}
+  .card p{margin:0;font-size:13.5px;color:var(--sub)}
+  .c-blue .ic{color:var(--blue);background:rgba(77,124,255,.14)}
+  .c-green .ic{color:var(--green);background:rgba(47,217,160,.14)}
+  .c-amber .ic{color:var(--amber);background:rgba(255,194,92,.14)}
+  .c-violet .ic{color:var(--violet);background:rgba(139,108,255,.16)}
+  .c-cyan .ic{color:var(--cyan);background:rgba(56,214,255,.14)}
+  .c-pink .ic{color:var(--pink);background:rgba(255,123,184,.14)}
+
+  .newbox{display:grid;grid-template-columns:1.06fr .94fr;gap:20px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;backdrop-filter:blur(12px)}
+  .panel h3{font-size:21px;margin:0 0 6px;letter-spacing:-.3px}
+  .panel .muted{color:var(--muted);font-size:14px;margin:0 0 18px}
+  .changelog{list-style:none;margin:0;padding:0;display:grid;gap:13px}
+  .changelog li{display:flex;gap:12px;font-size:14.5px;color:var(--sub)}
+  .changelog li b{color:var(--ink)}
+  .dot{flex:0 0 9px;height:9px;border-radius:50%;background:var(--violet);margin-top:9px;box-shadow:0 0 0 5px rgba(139,108,255,.14)}
+  .steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;gap:15px}
+  .steps li{position:relative;padding-left:44px;font-size:14.5px;color:var(--sub)}
+  .steps li b{display:block;color:var(--ink);font-size:15px}
+  .steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:30px;height:30px;border-radius:10px;
+    background:rgba(139,108,255,.14);color:var(--violet);font-weight:800;display:grid;place-items:center;font-size:13px;border:1px solid rgba(139,108,255,.3)}
+
+  .contactbox{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:stretch}
+  .qr-card{text-align:center}
+  .qr-card img{width:196px;max-width:72%;border-radius:18px;background:#fff;padding:9px;box-shadow:0 16px 40px rgba(0,0,0,.4)}
+  .qr-card p{margin:15px 0 0;color:var(--sub);font-size:13.5px}
+  .qr-card b{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:0 24px}
+  details summary{cursor:pointer;padding:19px 0;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"＋";color:var(--violet);font-weight:700}
+  details[open] summary::after{content:"－"}
+  .legal{color:var(--sub);font-size:13.5px;padding-bottom:22px;border-top:1px solid var(--line);padding-top:18px;white-space:pre-line}
+
+  footer{padding:46px 0 54px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  footer b{color:var(--ink)}
+  @media(max-width:960px){
+    .hero,.newbox,.contactbox{grid-template-columns:1fr}
+    .phone{margin-top:18px}
+    .grid{grid-template-columns:repeat(2,1fr)}
+    .top nav{display:none}
+  }
+  @media(max-width:540px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding-top:34px;gap:26px}
+    .float-tag{right:-4px}
+    .panel{padding:22px}
   }
 </style>
 </head>
 <body>
+<div class="bgfx"></div>
 <div class="wrap">
   <header class="top">
     <div class="brand"><span class="logo">进</span>备考进度</div>
@@ -128,13 +162,14 @@
       <a href="#contact">联系作者</a>
       <a href="#legal">免责声明</a>
     </nav>
+    <a class="nav-cta" href="#update">下载 App</a>
   </header>
 
   <main>
-    <section class="hero" style="padding-top:22px">
+    <section class="hero">
       <div>
         <span class="pill"><i></i>v1.2.4 已发布 · 新安装免费体验 25 天 · 到期可联系作者续期</span>
-        <h1>把备考的每一步<br>都变成<span>看得见的进度</span></h1>
+        <h1>把备考的每一步<br>都变成<span class="g">看得见的进度</span></h1>
         <p class="lead">知识树、打卡计时、刷题模考、错题本拍照录入、艾宾浩斯复习、数据看板与里程碑 —— 一款离线可用、数据只存本机的全场景备考进度管理器。</p>
         <div class="cta">
           <a class="btn primary" href="https://Zhangguoyy.github.io/beikao-download/app.apk" download="备考进度-v1.2.4.apk">↓ 下载安卓安装包</a>
@@ -156,19 +191,19 @@
             <div class="ring-row">
               <div class="ring"><div class="ring-in">72.4%</div></div>
               <div class="bars">
-                <div class="bar-item">知识考点 <b>68%</b><div class="bar"><i style="width:68%;background:#3f5bf6"></i></div></div>
-                <div class="bar-item">刷题任务 <b>81%</b><div class="bar"><i style="width:81%;background:#2b7bd6"></i></div></div>
-                <div class="bar-item">模考任务 <b>60%</b><div class="bar"><i style="width:60%;background:#7c5ce6"></i></div></div>
+                <div class="bar-item">知识考点 <b>68%</b><div class="bar"><i style="width:68%;background:#6f8bff"></i></div></div>
+                <div class="bar-item">刷题任务 <b>81%</b><div class="bar"><i style="width:81%;background:#38d6ff"></i></div></div>
+                <div class="bar-item">模考任务 <b>60%</b><div class="bar"><i style="width:60%;background:#8b6cff"></i></div></div>
               </div>
             </div>
           </div>
           <div class="s-card">
-            <div class="s-top"><span style="font-weight:800">今日数据</span><span style="font-size:11px;color:#667085">12 月 19 日</span></div>
+            <div class="s-top"><span style="font-weight:800">今日数据</span><span style="font-size:11px;color:#7d89b3">12 月 19 日</span></div>
             <div class="s-stats">
-              <div class="stat"><b style="color:#3f5bf6">3 次</b><span>今日打卡</span></div>
-              <div class="stat"><b style="color:#12a36a">96 分</b><span>今日时长</span></div>
-              <div class="stat"><b style="color:#d98e04">12 天</b><span>连续打卡</span></div>
-              <div class="stat"><b style="color:#2b7bd6">1.2 万</b><span>累计分钟</span></div>
+              <div class="stat"><b style="color:#6f8bff">3 次</b><span>今日打卡</span></div>
+              <div class="stat"><b style="color:#2fd9a0">96 分</b><span>今日时长</span></div>
+              <div class="stat"><b style="color:#ffc25c">12 天</b><span>连续打卡</span></div>
+              <div class="stat"><b style="color:#38d6ff">1.2 万</b><span>累计分钟</span></div>
             </div>
           </div>
           <div class="s-dock"><span class="on">概览</span><span>知识树</span><span>刷题模考</span><span>错题本</span><span>更多</span></div>
@@ -178,26 +213,32 @@
 
     <section id="features">
       <div class="sec-head">
+        <span class="eyebrow">Features</span>
         <h2>备考全流程，一个 App 管到底</h2>
         <p>从制定计划到走上考场，进度、错题、复习节奏与数据复盘都在本机完成。</p>
       </div>
       <div class="grid">
         <div class="card c-blue"><div class="ic">树</div><h3>知识树与计划</h3><p>多级知识节点、权重、跳过项剔除分母，内置国考省考、特岗教师、教师资格、事业单位模板。</p></div>
         <div class="card c-green"><div class="ic">时</div><h3>打卡计时</h3><p>计时器 / 滑块 / 题量多种打卡方式，自动汇总学习时长、连续打卡与项目进度快照。</p></div>
-        <div class="card c-purple"><div class="ic">题</div><h3>刷题与模考</h3><p>按单元记录刷题正确率、模考套数与分数，进度可超额完成，薄弱科目一眼可见。</p></div>
+        <div class="card c-violet"><div class="ic">题</div><h3>刷题与模考</h3><p>按单元记录刷题正确率、模考套数与分数，进度可超额完成，薄弱科目一眼可见。</p></div>
         <div class="card c-amber"><div class="ic">错</div><h3>错题本 · 拍照录入</h3><p>支持拍照、相册选图或纯文字记录错题，图文混排保存，重做原题时原图原题一起呈现。</p></div>
-        <div class="card c-blue"><div class="ic">复</div><h3>艾宾浩斯复习</h3><p>答错缩短间隔、连续答对升级「基本掌握 / 已吃透」，到期自动提醒今日复习队列。</p></div>
+        <div class="card c-cyan"><div class="ic">复</div><h3>艾宾浩斯复习</h3><p>答错缩短间隔、连续答对升级「基本掌握 / 已吃透」，到期自动提醒今日复习队列。</p></div>
         <div class="card c-green"><div class="ic">图</div><h3>进度看板</h3><p>知识、刷题、模考、综合四维进度环，科目进度、今日数据、待办推荐与薄弱错题。</p></div>
-        <div class="card c-amber"><div class="ic">AI</div><h3>AI 变式题与诊断</h3><p>可选配置 OpenAI 兼容接口，一键生成变式题、分析错因；结果可人工标记无效，不强制开启。</p></div>
-        <div class="card c-purple"><div class="ic">更</div><h3>在线更新与备份</h3><p>内置更新通道，新版本一键下载校验并安装；完整 JSON 备份随时导出、合并或覆盖导入。</p></div>
+        <div class="card c-pink"><div class="ic">AI</div><h3>AI 变式题与诊断</h3><p>可选配置 OpenAI 兼容接口，一键生成变式题、分析错因；结果可人工标记无效，不强制开启。</p></div>
+        <div class="card c-violet"><div class="ic">更</div><h3>在线更新与备份</h3><p>内置更新通道，新版本一键下载校验并安装；完整 JSON 备份随时导出、合并或覆盖导入。</p></div>
       </div>
     </section>
 
     <section id="update">
+      <div class="sec-head">
+        <span class="eyebrow">What's New</span>
+        <h2>v1.2.4 更新说明</h2>
+        <p>2026-12-19 发布 · 建议所有用户升级</p>
+      </div>
       <div class="newbox">
         <div class="panel">
-          <h3>v1.2.4 更新说明</h3>
-          <p class="muted">2026-12-19 发布 · 建议所有用户升级</p>
+          <h3>本次更新亮点</h3>
+          <p class="muted">更稳定、更安全、更好用</p>
           <ul class="changelog">
             <li><span class="dot"></span><span><b>在线更新</b>：内置官方更新源，启动时自动检查（每 12 小时最多一次），也可在「更多 → 在线更新」或设置页手动检查；下载后校验 SHA-256、包名与签名再调起安装。</span></li>
             <li><span class="dot"></span><span><b>防破解加固</b>：发布包开启 R8 混淆与资源压缩，运行时校验签名指纹、反调试、反注入 / Hook，日志全部移除。</span></li>
@@ -219,7 +260,7 @@
             <li><b>体验与激活</b>新安装免费体验 25 天（离线计时，到期自动锁定）。到期后在激活页复制设备码发给作者，可再次申请 25 天体验，或选择买断永久授权。作者签发激活链接或 .spact 激活文件，用户点开链接即自动唤起 App 激活，无需手动输入授权码；也可在激活页读取剪贴板链接或导入激活文件完成激活。</li>
             <li><b>后续在线更新</b>打开「更多 → 在线更新」或「设置与备份 → 检查更新」，下载完成后按提示覆盖安装即可，本机数据原样保留。</li>
           </ol>
-          <div class="cta" style="margin-top:20px">
+          <div class="cta" style="margin-top:22px">
             <a class="btn primary" href="https://Zhangguoyy.github.io/beikao-download/app.apk" download="备考进度-v1.2.4.apk">立即下载 v1.2.4</a>
           </div>
         </div>
@@ -228,6 +269,7 @@
 
     <section id="contact">
       <div class="sec-head">
+        <span class="eyebrow">Contact</span>
         <h2>联系作者</h2>
         <p>使用问题、功能建议、授权咨询，欢迎扫码添加作者微信；反馈时附上版本号与设备码能更快定位。</p>
       </div>
@@ -244,13 +286,14 @@
             <li><b>本机设备码</b>在「设置与备份 → 版本与授权」或到期激活页中一键复制（用于问题定位、申请体验续期或授权）。</li>
             <li><b>问题描述</b>在「联系作者」卡片点「复制反馈信息」，会自动带上版本、设备码与机型。</li>
           </ol>
-          <p class="muted" style="margin:16px 0 0">新安装可免费体验 25 天（离线计时，到期自动锁定）；到期后把设备码发给作者，可再次申请 25 天体验，理论可一直续用；后期作者将根据情况决定是否收费，也可随时选择买断永久授权。作者保留根据运营情况调整收费标准与功能范围的权利，调整前已生效的授权不受影响。</p>
+          <p class="muted" style="margin:18px 0 0">新安装可免费体验 25 天（离线计时，到期自动锁定）；到期后把设备码发给作者，可再次申请 25 天体验，理论可一直续用；后期作者将根据情况决定是否收费，也可随时选择买断永久授权。作者保留根据运营情况调整收费标准与功能范围的权利，调整前已生效的授权不受影响。</p>
         </div>
       </div>
     </section>
 
     <section id="legal">
       <div class="sec-head">
+        <span class="eyebrow">Legal</span>
         <h2>免责声明与使用协议</h2>
         <p>请在使用前仔细阅读，继续安装或使用即视为同意以下说明。</p>
       </div>
