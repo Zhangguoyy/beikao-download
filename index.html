@@ -202,11 +202,11 @@
   <main>
     <section class="hero">
       <div>
-        <span class="pill"><i></i>v1.2.5 已发布 · 新安装免费体验 25 天 · 到期可联系作者续期</span>
+        <span class="pill"><i></i>v1.3.0 已发布 · 新安装免费体验 25 天 · 到期可联系作者续期</span>
         <h1>把备考的每一步<br>都变成<span class="g">看得见的进度</span></h1>
         <p class="lead">知识树、打卡计时、刷题模考、错题本拍照录入、艾宾浩斯复习、数据看板与里程碑 —— 一款离线可用、数据只存本机的全场景备考进度管理器。</p>
         <div class="cta">
-          <a class="btn primary" href="https://Zhangguoyy.github.io/beikao-download/app.apk" download="备考进度-v1.2.5.apk">↓ 下载安卓安装包</a>
+          <a class="btn primary" href="https://Zhangguoyy.github.io/beikao-download/app.apk" download="备考进度-v1.3.0.apk">↓ 下载安卓安装包</a>
           <a class="btn ghost" href="#update">查看更新说明</a>
         </div>
         <div class="meta">
@@ -266,23 +266,21 @@
     <section id="update">
       <div class="sec-head">
         <span class="eyebrow">What's New</span>
-        <h2>v1.2.5 更新说明</h2>
-        <p>2026-12-19 发布 · 建议所有用户升级</p>
+        <h2>v1.3.0 更新说明</h2>
+        <p>2026-12-20 发布 · 建议所有用户升级</p>
       </div>
       <div class="newbox">
         <div class="panel">
           <h3>本次更新亮点</h3>
           <p class="muted">更稳定、更安全、更好用</p>
           <ul class="changelog">
-            <li><span class="dot"></span><span><b>备份加密（本次新增）</b>：导出改为 AES-256-GCM 加密的 .spbak 文件，解密密钥绑定应用签名证书，仅正版本应用可解析；他人打开为乱码、篡改即失效，无法仿制或另作他用，并兼容导入旧版明文备份。</span></li>
-            <li><span class="dot"></span><span><b>在线更新</b>：内置官方更新源，启动时自动检查（每 12 小时最多一次），也可在「更多 → 在线更新」或设置页手动检查；下载后校验 SHA-256、包名与签名再调起安装。</span></li>
-            <li><span class="dot"></span><span><b>防破解加固</b>：发布包开启 R8 混淆与资源压缩，运行时校验签名指纹、反调试、反注入 / Hook，日志全部移除。</span></li>
-            <li><span class="dot"></span><span><b>在线授权名单</b>：作者可远程吊销某台设备或启用白名单管控，名单经作者私钥签名、App 公钥验签，无法伪造；联网后自动生效，断网时沿用缓存，离线体验不受影响。设置页可「刷新授权状态」。</span></li>
-            <li><span class="dot"></span><span><b>25 天免费体验 + 作者激活</b>：新安装自首次使用起免费体验 25 天，离线计时，到期自动锁定（不依赖网络）。到期后用设备码联系作者，可再次申请 25 天体验（理论可一直续用），也可选择 <b>买断永久授权</b>；激活改为作者签发的<b>激活链接 / 激活文件</b>，App 内不再需要手动输入授权码，RSA-2048 签名绑定设备，离线校验。</span></li>
-            <li><span class="dot"></span><span><b>免责声明与协议</b>：首次启动需阅读并同意免责声明，设置页可随时查看。</span></li>
-            <li><span class="dot"></span><span><b>联系作者</b>：内置作者微信二维码与问题反馈模板，支持保存到相册后扫码添加。</span></li>
-            <li><span class="dot"></span><span><b>界面与字体升级</b>：概览、更多、设置与底部导航整体放大字号、加宽点击区域，更清晰更好点。</span></li>
-            <li><span class="dot"></span><span><b>错题拍照 / 文字录入</b>：新建错题可拍照、从相册选图或只输入文字，至少提供其一即可保存。</span></li>
+            <li><span class="dot"></span><span><b>在线授权到期 / 减天即停用</b>：名单中本机授权到期或被减为负数时自动停用，设置页显示名单到期时间；切到前台强制刷新名单，作者吊销或解封即时生效。</span></li>
+            <li><span class="dot"></span><span><b>激活天数叠加制 + 1 天体验档</b>：续期按天数叠加（可加可减，0 为买断），新增 1 天体验档，授权剩余天数动态显示。</span></li>
+            <li><span class="dot"></span><span><b>首页界面优化</b>：四大功能卡片（知 / 刷 / 错 / 考）图标字体居中醒目，帮助说明汇总到右上角统一入口，查看更清爽。</span></li>
+            <li><span class="dot"></span><span><b>知识树按考试自动带考点</b>：根据所选考试标签自动带出全部大项考点，新增考研、专升本模板，支持一键补齐考点；有目标时学习进度按累计打卡自动计算。</span></li>
+            <li><span class="dot"></span><span><b>安装包瘦身至 20MB</b>：仅保留 arm64 / armv7 架构，体积大幅缩小，离线拍照识题照常可用。</span></li>
+            <li><span class="dot"></span><span><b>备份加密与在线更新</b>：导出为 AES-256-GCM 加密的 .spbak，密钥绑定签名证书，仅正版本应用可解析；内置官方更新源，下载后校验 SHA-256、包名与签名再安装。</span></li>
+            <li><span class="dot"></span><span><b>在线授权名单 + 25 天体验</b>：作者可远程吊销或白名单管控，名单私钥签名、App 公钥验签；新安装免费体验 25 天，到期用设备码联系作者续期或买断永久授权。</span></li>
           </ul>
         </div>
         <div class="panel">
@@ -296,7 +294,7 @@
             <li><b>后续在线更新</b>打开「更多 → 在线更新」或「设置与备份 → 检查更新」，下载完成后按提示覆盖安装即可，本机数据原样保留。</li>
           </ol>
           <div class="cta" style="margin-top:22px">
-            <a class="btn primary" href="https://Zhangguoyy.github.io/beikao-download/app.apk" download="备考进度-v1.2.5.apk">立即下载 v1.2.5</a>
+            <a class="btn primary" href="https://Zhangguoyy.github.io/beikao-download/app.apk" download="备考进度-v1.3.0.apk">立即下载 v1.3.0</a>
           </div>
         </div>
       </div>
@@ -317,7 +315,7 @@
           <h3>反馈小贴士</h3>
           <p class="muted">提供以下信息，能帮作者更快锁定问题：</p>
           <ol class="steps">
-            <li><b>版本号</b>设置页顶部的 v1.2.5 等版本标识。</li>
+            <li><b>版本号</b>设置页顶部的 v1.3.0 等版本标识。</li>
             <li><b>本机设备码</b>在「设置与备份 → 版本与授权」或到期激活页中一键复制（用于问题定位、申请体验续期或授权）。</li>
             <li><b>问题描述</b>在「联系作者」卡片点「复制反馈信息」，会自动带上版本、设备码与机型。</li>
           </ol>
@@ -365,7 +363,7 @@
   </main>
 
   <footer>
-    <b>备考进度</b> · 全场景备考进度管理器 · v1.2.5<br>
+    <b>备考进度</b> · 全场景备考进度管理器 · v1.3.0<br>
     离线可用 · 数据仅保存在本机 · 请认准官方渠道下载
   </footer>
 </div>
