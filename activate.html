@@ -140,10 +140,12 @@
   var payload = decodePayload(token);
   var did = payload && payload.did ? group(payload.did) : '—';
   var exp = payload && typeof payload.exp === 'number' ? payload.exp : 0;
+  var iat = payload && typeof payload.iat === 'number' ? payload.iat : 0;
   var expiry = exp > 0 ? fmtDate(exp) : '永久有效';
+  var days = (exp > 0 && iat > 0) ? Math.max(1, Math.round((exp - iat) / 86400)) : 0;
 
   $('vDevice').textContent = did;
-  $('vPlan').textContent = exp > 0 ? '25 天授权（到期自动失效）' : '买断永久授权';
+  $('vPlan').textContent = exp > 0 ? (days + ' 天授权（到期自动失效）') : '买断永久授权';
   $('vExp').textContent = expiry;
   $('infoBox').className = 'info';
   $('actions').className = '';
@@ -202,7 +204,7 @@
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = '激活_' + did + '_' + (exp > 0 ? '25天' : '永久') + '.spact';
+      a.download = '激活_' + did + '_' + (exp > 0 ? days + '天' : '永久') + '.spact';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
